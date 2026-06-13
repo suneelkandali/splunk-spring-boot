@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: splunk-demo
+server:
+  port: 8080

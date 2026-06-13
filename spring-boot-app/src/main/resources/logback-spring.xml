@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <appender name="SPLUNK" class="com.splunk.logging.HttpEventCollectorLogbackAppender">
+        <url>http://splunk:8088</url>
+        <token>my-secret-splunk-token-123</token>
+        <disableCertificateValidation>true</disableCertificateValidation>
+        <index>main</index>
+        <source>splunk-spring-boot</source>
+        <sourcetype>splunk-logback</sourcetype>
+        <batch_size_count>1</batch_size_count>
+        <send_mode>sequential</send_mode>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </layout>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="SPLUNK"/>
+    </root>
+</configuration>

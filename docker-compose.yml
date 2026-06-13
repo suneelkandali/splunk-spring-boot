@@ -1,0 +1,34 @@
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: splunk
+    platform: linux/amd64
+    environment:
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_PASSWORD=ChangedPassword123!
+      # Direct HEC Engine provisioning flags
+      - SPLUNK_HEC_ENABLE=true
+      - SPLUNK_HEC_TOKEN=my-secret-splunk-token-123
+      - SPLUNK_HEC_SSL=false
+    ports:
+      - "8000:8000"  # Splunk Web UI
+      - "8088:8088"  # HEC Endpoint over plain HTTP
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    image: maven:3.9.6-eclipse-temurin-17
+    container_name: spring-boot-app
+    volumes:
+      - ./spring-boot-app:/app
+    working_dir: /app
+    command: mvn spring-boot:run
+    ports:
+      - "8080:8080"
+    depends_on:
+      splunk:
+        condition: service_healthy

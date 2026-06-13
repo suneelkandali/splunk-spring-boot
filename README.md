@@ -37,8 +37,8 @@ A demo application that sends structured logs from a Spring Boot application to 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/mguarinos/observability-demo.git
-cd observability-demo/../splunk-spring-boot
+git clone https://github.com/suneelkandali/splunk-spring-boot.git
+cd splunk-spring-boot
 ```
 
 ### 2. Build and Start the Services

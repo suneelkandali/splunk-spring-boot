@@ -91,24 +91,7 @@ curl http://localhost:8080/api/test
 **Logs generated:**
 ```
 ACTION=API_TEST STATUS=INITIATED customerId=12345
-ACTION=API_TEST STATUS=SUCCESS orderId=99887
-```
-
-### Orders Endpoint
-
-```bash
-curl -X GET http://localhost:8080/api/v1/orders
-```
-
-**Response:**
-```
-Order Created Successfully
-```
-
-**Logs generated:**
-```
-ACTION=CREATE_ORDER STATUS=INITIATED customerId=12345
-ACTION=CREATE_ORDER STATUS=SUCCESS orderId=99887
+ACTION=API_TEST STATUS=SUCCESS customerId=12345
 ```
 
 ---
@@ -131,7 +114,6 @@ Once you've generated some logs by calling the API endpoints above, go to the **
 | Query | Description |
 |---|---|
 | `sourcetype="splunk-logback" ACTION=API_TEST` | Filter logs for API_TEST action |
-| `sourcetype="splunk-logback" ACTION=CREATE_ORDER` | Filter logs for CREATE_ORDER action |
 | `sourcetype="splunk-logback" STATUS=SUCCESS` | Filter logs for SUCCESS status |
 | `sourcetype="splunk-logback" STATUS=FAILED` | Filter logs for FAILED status |
 | `sourcetype="splunk-logback" customerId=12345` | Filter logs by specific customer ID |
@@ -266,7 +248,6 @@ docker compose up --build -d
 | `spring-boot-app/src/main/resources/logback-spring.xml` | Logback HEC appender configuration |
 | `spring-boot-app/src/main/resources/application.yml` | Spring Boot application settings |
 | `spring-boot-app/src/main/java/com/example/ApiController.java` | API test endpoint |
-| `spring-boot-app/src/main/java/com/example/OrderController.java` | Orders endpoint |
 
 ---
 
@@ -281,7 +262,6 @@ splunk-spring-boot/
 │       ├── java/com/example/
 │       │   ├── Application.java    # Spring Boot entry point
 │       │   ├── ApiController.java  # /api/test endpoint
-│       │   └── OrderController.java# /api/v1/orders endpoint
 │       └── resources/
 │           ├── application.yml         # Spring Boot app settings
 │           └── logback-spring.xml      # Logback HEC appender config

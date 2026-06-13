@@ -16,7 +16,7 @@ public class ApiController {
         Map<String, String> response = new HashMap<>();
         response.put("status", "ok");
         response.put("message", "Splunk Spring Boot app is running latest");
-        logger.info("ACTION=API_TEST STATUS=SUCCESS orderId=99887");
+        logger.info("ACTION=API_TEST STATUS=SUCCESS customerId=12345");
         return response;
     }
 }
